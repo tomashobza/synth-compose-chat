@@ -1,0 +1,41 @@
+# Default moderation rules. Reload at runtime with POST /v1/rules/reload.
+# Actions: allow < mask < flag < block. The strongest finding wins.
+
+[profanity]
+enabled = true
+action = "mask"
+words = ["damn", "crap", "shit", "bastard", "bollocks", "asshole", "ass", "fuck", "bitch"]
+severe_action = "block"
+# Placeholder slurs; real deployments ship a curated list out of band.
+severe_words = ["slurone", "slurtwo", "slurthree"]
+allowlist = ["class", "assess", "scunthorpe"]
+
+[spam]
+enabled = true
+max_length = 4000
+max_repeated_char_run = 12
+caps_min_letters = 12
+max_caps_ratio = 0.8
+max_mentions = 8
+repeated_token_min_tokens = 8
+max_repeated_token_ratio = 0.6
+
+[links]
+enabled = true
+max_links = 5
+blocked_domains = ["malware.test", "phishing.test", "free-nitro.gg"]
+shortener_domains = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd"]
+allowed_domains = []
+
+[[custom]]
+name = "card-number"
+pattern = '\b(?:\d[ -]?){13,16}\b'
+action = "block"
+reason = "looks like a payment card number"
+
+[[custom]]
+name = "private-key"
+pattern = '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+action = "block"
+reason = "contains a private key"
+case_sensitive = true

@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS reactions;
+DROP TABLE IF EXISTS message_edits;
+DROP TABLE IF EXISTS messages;
