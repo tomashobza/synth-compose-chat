@@ -1,0 +1,55 @@
+# Development overrides: source mounted into containers with hot reload.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# The vite dev server is on :9204; :9200 (nginx) keeps serving the last built bundle.
+services:
+  moderation:
+    environment:
+      PYTHONPATH: /app/src
+      LOG_LEVEL: DEBUG
+    volumes:
+      - ./services/moderation/src:/app/src:ro
+      - ./services/moderation/rules.toml:/app/rules.toml:ro
+    command: ["uvicorn", "--factory", "moderation.app:create_app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
+
+  history:
+    image: golang:1.27-alpine
+    build: !reset null
+    working_dir: /src
+    environment:
+      LOG_LEVEL: debug
+      GOFLAGS: -buildvcs=false
+    volumes:
+      - ./services/history:/src
+      - history-gomod:/go/pkg/mod
+    entrypoint: ["go", "run", "./cmd/history"]
+    command: ["serve"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      start_period: 60s
+
+  gateway:
+    build:
+      target: build
+    environment:
+      LOG_LEVEL: debug
+    volumes:
+      - ./services/gateway/src:/app/src:ro
+    command: ["pnpm", "exec", "tsx", "watch", "src/server.ts"]
+
+  web-dev:
+    build:
+      context: ./services/web
+      target: build
+    environment:
+      GATEWAY_URL: http://gateway:3000
+    volumes:
+      - ./services/web/src:/app/src:ro
+    ports:
+      - "9204:9204"
+    command: ["pnpm", "exec", "vite", "--host", "0.0.0.0"]
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+volumes:
+  history-gomod:
