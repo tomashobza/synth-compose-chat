@@ -88,6 +88,8 @@ services:
       MODERATION_FAIL_MODE: closed
       RATE_LIMIT_MESSAGES: "30"
       RATE_LIMIT_WINDOW_MS: "10000"
+      # Generous so the e2e suite can register many users from one IP.
+      RATE_LIMIT_LOGIN: "500"
     ports:
       - "9201:3000"
     depends_on:
