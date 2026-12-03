@@ -233,7 +233,7 @@ func (s *Store) EditMessage(ctx context.Context, id, actorID, body string, flagg
 		case m.Body == body && m.Flagged == flagged:
 			return nil
 		}
-		now := time.Now().UTC()
+		now := dbNow()
 		if _, err := tx.Exec(ctx,
 			`INSERT INTO message_edits (message_id, previous_body, edited_at) VALUES ($1, $2, $3)`,
 			id, m.Body, now); err != nil {
@@ -259,7 +259,7 @@ func (s *Store) DeleteMessage(ctx context.Context, id, actorID string, privilege
 		if m.Deleted() {
 			return nil
 		}
-		now := time.Now().UTC()
+		now := dbNow()
 		if _, err := tx.Exec(ctx, `DELETE FROM message_edits WHERE message_id = $1`, id); err != nil {
 			return err
 		}
@@ -387,6 +387,10 @@ func (s *Store) Search(ctx context.Context, q SearchQuery) ([]model.SearchHit, b
 	}
 	return hits, more, nil
 }
+
+// dbNow matches Postgres timestamptz precision so returned values equal what a later read sees.
+// note: macOS clocks are microsecond-grained anyway, so this only shows up on Linux.
+func dbNow() time.Time { return time.Now().UTC().Truncate(time.Microsecond) }
 
 func prefixed(p string) string {
 	return p + `id::text, ` + p + `channel_id::text, ` + p + `author_id::text, ` + p + `body, ` +
