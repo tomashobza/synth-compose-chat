@@ -1,0 +1,98 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #fafafa;
+}
+body {
+  margin: 0;
+}
+button.link {
+  background: none;
+  border: none;
+  color: #2a6fdb;
+  cursor: pointer;
+  padding: 0;
+}
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 20rem;
+  margin: 10vh auto;
+}
+.login label {
+  display: flex;
+  flex-direction: column;
+}
+.error,
+.failed span {
+  color: #b3261e;
+}
+.chat {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  height: 100vh;
+}
+.chat aside {
+  border-right: 1px solid #ddd;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.chat main {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  min-height: 0;
+}
+.channels ul {
+  list-style: none;
+  padding: 0;
+}
+.channels button[aria-current="page"] {
+  font-weight: bold;
+}
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+}
+.messages li {
+  padding: 0.25rem 0;
+}
+.messages .pending {
+  opacity: 0.5;
+}
+.messages .flagged p {
+  background: #fff6d6;
+}
+.deleted,
+.edited,
+time {
+  color: #888;
+  font-size: 0.85em;
+}
+.typing {
+  min-height: 1.2em;
+  color: #666;
+  font-style: italic;
+}
+.composer {
+  display: flex;
+  gap: 0.5rem;
+}
+.composer input {
+  flex: 1;
+}
+.status {
+  font-size: 0.75em;
+  color: #888;
+}
+.status.open {
+  color: #1b7f3b;
+}
+.notice {
+  background: #fdecea;
+  padding: 0.5rem;
+  cursor: pointer;
+}
