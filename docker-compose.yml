@@ -54,7 +54,9 @@ services:
       retries: 20
 
   history:
-    build: ./services/history
+    build:
+      context: ./services/history
+      secrets: [extra_ca]
     environment:
       <<: *internal
       HTTP_ADDR: ":8080"
@@ -118,3 +120,8 @@ services:
 
 volumes:
   pgdata:
+
+secrets:
+  # Set EXTRA_CA_PEM to PEM contents when building behind a TLS-inspecting proxy.
+  extra_ca:
+    environment: EXTRA_CA_PEM
