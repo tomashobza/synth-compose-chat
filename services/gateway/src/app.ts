@@ -95,4 +95,4 @@ export async function buildApp(
   return app;
 }
 
-// bench: 1796405329622
+// bench: 1796405583634
